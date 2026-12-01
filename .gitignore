@@ -1,0 +1,26 @@
+# Secrets: never commit these (Neon password, JWT secret, etc.)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend 
+node_modules/
+dist/
+
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/
