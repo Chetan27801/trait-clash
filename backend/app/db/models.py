@@ -1,8 +1,20 @@
-from sqlalchemy.orm import Mapped, mapped_column
-from app.db.base import Base
 from datetime import datetime
-from sqlalchemy import (CheckConstraint, DateTime, ForeignKey, ForeignKeyConstraint,
-                        Index, Text, UniqueConstraint, func, text, ForeignKey, Text)
+
+from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    ForeignKeyConstraint,
+    Index,
+    Text,
+    UniqueConstraint,
+    func,
+    text,
+)
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.db.base import Base
+
 
 class Franchise(Base):
     __tablename__ = "franchises"

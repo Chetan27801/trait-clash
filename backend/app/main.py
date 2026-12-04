@@ -6,7 +6,6 @@ from fastapi.responses import JSONResponse
 from redis.asyncio import Redis
 from sqlalchemy import text
 
-
 from app.config import get_settings
 from app.db.session import engine
 
@@ -36,7 +35,7 @@ async def run_check(check, timeout: float =3.0) -> str:
         await asyncio.wait_for(check, timeout=timeout)
         return "ok"
     except Exception as e:
-        return f"error: {str(e)}"
+        return f"error: {e!s}"
 
 
 @app.get("/health")
