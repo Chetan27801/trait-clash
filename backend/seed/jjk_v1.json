@@ -1,0 +1,80 @@
+{
+	"id": "jjk",
+	"name": "Jujutsu Kaisen",
+	"version": 1,
+	"traits": [
+		{ "key": "cursed_energy", "label": "Cursed Energy" },
+		{ "key": "technique", "label": "Technique" },
+		{ "key": "physical", "label": "Physical" },
+		{ "key": "speed", "label": "Speed" },
+		{ "key": "domain", "label": "Domain" },
+		{ "key": "intellect", "label": "Intellect" }
+	],
+	"cards": [
+		{
+			"id": "yuji-itadori",
+			"name": "Yuji Itadori",
+			"rarity": "rare",
+			"traits": {
+				"cursed_energy": 62,
+				"technique": 48,
+				"physical": 92,
+				"speed": 85,
+				"domain": 10,
+				"intellect": 45
+			}
+		},
+		{
+			"id": "megumi-fushiguro",
+			"name": "Megumi Fushiguro",
+			"rarity": "rare",
+			"traits": {
+				"cursed_energy": 70,
+				"technique": 82,
+				"physical": 60,
+				"speed": 70,
+				"domain": 55,
+				"intellect": 78
+			}
+		},
+		{
+			"id": "nobara-kugisaki",
+			"name": "Nobara Kugisaki",
+			"rarity": "uncommon",
+			"traits": {
+				"cursed_energy": 58,
+				"technique": 72,
+				"physical": 55,
+				"speed": 60,
+				"domain": 5,
+				"intellect": 65
+			}
+		},
+		{
+			"id": "satoru-gojo",
+			"name": "Satoru Gojo",
+			"rarity": "legendary",
+			"traits": {
+				"cursed_energy": 99,
+				"technique": 98,
+				"physical": 80,
+				"speed": 95,
+				"domain": 97,
+				"intellect": 92
+			}
+		},
+		{
+			"id": "ryomen-sukuna",
+			"name": "Ryomen Sukuna",
+			"rarity": "legendary",
+			"traits": {
+				"cursed_energy": 98,
+				"technique": 96,
+				"physical": 90,
+				"speed": 90,
+				"domain": 98,
+				"intellect": 88
+			}
+		}
+	]
+}
