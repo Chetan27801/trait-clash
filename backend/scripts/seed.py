@@ -15,6 +15,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ValidationError, model_validator
 from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.db.models import Card, CardTrait, Franchise, TraitDef
 from app.db.session import SessionLocal, engine
@@ -82,8 +83,12 @@ class PackIn(BaseModel):
 
 
 # ---------- 2. upsert, parents before children, one transaction ----------
-async def seed(pack: PackIn) -> None:
-    async with SessionLocal() as s, s.begin():
+async def seed(
+    pack: PackIn,
+    session_factory: async_sessionmaker[AsyncSession] = SessionLocal,
+) -> None:
+    """Upsert the pack. `session_factory` is injectable so tests can point at a test DB."""
+    async with session_factory() as s, s.begin():
         # franchise
         f_stmt = insert(Franchise).values(id=pack.id, name=pack.name, version=pack.version)
         await s.execute(

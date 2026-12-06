@@ -1,5 +1,5 @@
 [project]
-name = "tcrait-Clash"
+name = "trait-clash"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -21,3 +21,10 @@ dev = [
     "ruff>=0.17.6",
     "testcontainers[postgres,redis]>=4.15.0",
 ]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]
