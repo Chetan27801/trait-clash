@@ -31,11 +31,13 @@ async def test_seed_is_idempotent(pack: PackIn, session_factory: Factory) -> Non
     await seed(pack, session_factory)
     await seed(pack, session_factory)
 
-    assert await count(session_factory, Card) == 5
-    assert await count(session_factory, CardTrait) == 30
+    assert await count(session_factory, Card) == len(pack.cards)
+    assert await count(session_factory, CardTrait) == len(pack.cards) * len(pack.traits)
 
 
-async def test_seed_updates_changed_values(pack: PackIn, session_factory: Factory) -> None:
+async def test_seed_updates_changed_values(
+    pack: PackIn, session_factory: Factory
+) -> None:
     await seed(pack, session_factory)
 
     changed = pack.model_copy(deep=True)
@@ -44,7 +46,9 @@ async def test_seed_updates_changed_values(pack: PackIn, session_factory: Factor
     await seed(changed, session_factory)
 
     assert await trait_value(session_factory, "satoru-gojo", "speed") == 42
-    assert await count(session_factory, CardTrait) == 30  # updated, not duplicated
+    assert await count(session_factory, CardTrait) == len(pack.cards) * len(
+        pack.traits
+    )  # no duplicates
 
 
 async def test_seed_restores_db_edits(pack: PackIn, session_factory: Factory) -> None:
