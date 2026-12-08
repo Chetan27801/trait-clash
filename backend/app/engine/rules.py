@@ -92,7 +92,6 @@ def _attack(state: GameState, a: Attack) -> Result:  # R2
     _require(state, a.player, Phase.AWAIT_ATTACK)
     cfg = state.config
     me = state.players[a.player]
-    opp = state.players[state.defender]
 
     card = next((c for c in me.hand if c.id == a.card_id), None)
     if card is None:
@@ -101,7 +100,7 @@ def _attack(state: GameState, a: Attack) -> Result:  # R2
         )
     if a.trait not in card.traits:
         raise IllegalAction("unknown_trait", f"unknown trait '{a.trait}'")
-    cap = min(cfg.max_bet, me.ce, opp.ce)
+    cap = bet_cap(state)
     if not cfg.min_bet <= a.bet <= cap:
         raise IllegalAction("bad_bet", f"bet must be between {cfg.min_bet} and {cap}")
 
@@ -125,7 +124,7 @@ def _raise(state: GameState, r: Raise) -> Result:  # R3
     _require(state, r.player, Phase.AWAIT_DEFENSE)
     pending = _pending(state)
     stake = pending.bet * 2
-    if any(ps.ce < stake for ps in state.players):
+    if not can_raise(state):
         raise IllegalAction(
             "cannot_cover_raise", f"both players need {stake} CE to raise"
         )
@@ -229,16 +228,45 @@ def _winner_against(losers: list[PlayerId]) -> PlayerId | None:
     return other(losers[0]) if len(losers) == 1 else None
 
 
-# ---------- small helpers ----------
-def _actor(state: GameState) -> PlayerId:
-    """Whose move it is in the current phase."""
+# ---------- legality queries: used by apply() and by view.py ----------
+def actor(state: GameState) -> PlayerId | None:
+    """Whose move it is, or None once the game is over."""
+    if state.phase is Phase.GAME_OVER:
+        return None
     return state.defender if state.phase is Phase.AWAIT_DEFENSE else state.attacker
 
 
+def bet_cap(state: GameState) -> int:
+    """R2: the largest legal bet right now."""
+    return min(state.config.max_bet, *(ps.ce for ps in state.players))
+
+
+def can_raise(state: GameState) -> bool:
+    """R3: raise only in AWAIT_DEFENSE, and only if both players can cover 2 * bet."""
+    if state.phase is not Phase.AWAIT_DEFENSE or state.pending is None:
+        return False
+    return all(ps.ce >= state.pending.bet * 2 for ps in state.players)
+
+
+def allowed_actions(state: GameState, player: PlayerId) -> tuple[str, ...]:
+    """Player-facing actions that would be legal now (Timeout is server-only)."""
+    if actor(state) != player:
+        return ()
+    match state.phase:
+        case Phase.AWAIT_ATTACK:
+            return ("attack",)
+        case Phase.AWAIT_DEFENSE:
+            return ("call", "raise", "fold") if can_raise(state) else ("call", "fold")
+        case Phase.AWAIT_RAISE_RESPONSE:
+            return ("call", "fold")
+    return ()
+
+
+# ---------- small helpers ----------
 def _require(state: GameState, player: PlayerId, *phases: Phase) -> None:
     if state.phase not in phases:
         raise IllegalAction("wrong_phase", f"not allowed during {state.phase}")
-    if player != _actor(state):
+    if player != actor(state):
         raise IllegalAction("not_your_turn", "it is not your turn")
 
 
