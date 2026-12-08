@@ -1,7 +1,7 @@
 {
 	"id": "jjk",
 	"name": "Jujutsu Kaisen",
-	"version": 1,
+	"version": 2,
 	"traits": [
 		{ "key": "cursed_energy", "label": "Cursed Energy" },
 		{ "key": "technique", "label": "Technique" },
@@ -12,16 +12,29 @@
 	],
 	"cards": [
 		{
+			"id": "yuji-itadori-modulo",
+			"name": "Yuji Itadori (Modulo)",
+			"rarity": "legendary",
+			"traits": {
+				"cursed_energy": 94,
+				"technique": 90,
+				"physical": 98,
+				"speed": 93,
+				"domain": 80,
+				"intellect": 70
+			}
+		},
+		{
 			"id": "yuji-itadori",
 			"name": "Yuji Itadori",
-			"rarity": "rare",
+			"rarity": "epic",
 			"traits": {
-				"cursed_energy": 62,
-				"technique": 48,
-				"physical": 92,
-				"speed": 85,
-				"domain": 10,
-				"intellect": 45
+				"cursed_energy": 78,
+				"technique": 62,
+				"physical": 94,
+				"speed": 88,
+				"domain": 45,
+				"intellect": 50
 			}
 		},
 		{
@@ -29,12 +42,12 @@
 			"name": "Megumi Fushiguro",
 			"rarity": "rare",
 			"traits": {
-				"cursed_energy": 70,
-				"technique": 82,
-				"physical": 60,
-				"speed": 70,
-				"domain": 55,
-				"intellect": 78
+				"cursed_energy": 74,
+				"technique": 84,
+				"physical": 62,
+				"speed": 72,
+				"domain": 58,
+				"intellect": 80
 			}
 		},
 		{
@@ -42,12 +55,116 @@
 			"name": "Nobara Kugisaki",
 			"rarity": "uncommon",
 			"traits": {
-				"cursed_energy": 58,
-				"technique": 72,
-				"physical": 55,
+				"cursed_energy": 60,
+				"technique": 74,
+				"physical": 56,
 				"speed": 60,
 				"domain": 5,
-				"intellect": 65
+				"intellect": 66
+			}
+		},
+		{
+			"id": "maki-zenin",
+			"name": "Maki Zen'in",
+			"rarity": "epic",
+			"traits": {
+				"cursed_energy": 1,
+				"technique": 70,
+				"physical": 90,
+				"speed": 88,
+				"domain": 1,
+				"intellect": 70
+			}
+		},
+		{
+			"id": "toge-inumaki",
+			"name": "Toge Inumaki",
+			"rarity": "uncommon",
+			"traits": {
+				"cursed_energy": 68,
+				"technique": 80,
+				"physical": 50,
+				"speed": 62,
+				"domain": 5,
+				"intellect": 64
+			}
+		},
+		{
+			"id": "panda",
+			"name": "Panda",
+			"rarity": "rare",
+			"traits": {
+				"cursed_energy": 60,
+				"technique": 55,
+				"physical": 80,
+				"speed": 58,
+				"domain": 5,
+				"intellect": 62
+			}
+		},
+		{
+			"id": "yuta-okkotsu",
+			"name": "Yuta Okkotsu",
+			"rarity": "legendary",
+			"traits": {
+				"cursed_energy": 97,
+				"technique": 90,
+				"physical": 80,
+				"speed": 85,
+				"domain": 85,
+				"intellect": 78
+			}
+		},
+		{
+			"id": "kinji-hakari",
+			"name": "Kinji Hakari",
+			"rarity": "epic",
+			"traits": {
+				"cursed_energy": 85,
+				"technique": 82,
+				"physical": 85,
+				"speed": 80,
+				"domain": 88,
+				"intellect": 60
+			}
+		},
+		{
+			"id": "kirara-hoshi",
+			"name": "Kirara Hoshi",
+			"rarity": "uncommon",
+			"traits": {
+				"cursed_energy": 62,
+				"technique": 70,
+				"physical": 50,
+				"speed": 60,
+				"domain": 10,
+				"intellect": 68
+			}
+		},
+		{
+			"id": "kento-nanami",
+			"name": "Kento Nanami",
+			"rarity": "rare",
+			"traits": {
+				"cursed_energy": 75,
+				"technique": 78,
+				"physical": 82,
+				"speed": 70,
+				"domain": 10,
+				"intellect": 80
+			}
+		},
+		{
+			"id": "masamichi-yaga",
+			"name": "Masamichi Yaga",
+			"rarity": "uncommon",
+			"traits": {
+				"cursed_energy": 70,
+				"technique": 72,
+				"physical": 65,
+				"speed": 50,
+				"domain": 10,
+				"intellect": 75
 			}
 		},
 		{
@@ -57,10 +174,244 @@
 			"traits": {
 				"cursed_energy": 99,
 				"technique": 98,
-				"physical": 80,
+				"physical": 82,
 				"speed": 95,
-				"domain": 97,
+				"domain": 98,
 				"intellect": 92
+			}
+		},
+		{
+			"id": "aoi-todo",
+			"name": "Aoi Todo",
+			"rarity": "epic",
+			"traits": {
+				"cursed_energy": 75,
+				"technique": 80,
+				"physical": 93,
+				"speed": 82,
+				"domain": 10,
+				"intellect": 82
+			}
+		},
+		{
+			"id": "noritoshi-kamo",
+			"name": "Noritoshi Kamo",
+			"rarity": "uncommon",
+			"traits": {
+				"cursed_energy": 66,
+				"technique": 74,
+				"physical": 60,
+				"speed": 64,
+				"domain": 10,
+				"intellect": 74
+			}
+		},
+		{
+			"id": "mai-zenin",
+			"name": "Mai Zen'in",
+			"rarity": "common",
+			"traits": {
+				"cursed_energy": 40,
+				"technique": 52,
+				"physical": 52,
+				"speed": 58,
+				"domain": 1,
+				"intellect": 58
+			}
+		},
+		{
+			"id": "momo-nishimiya",
+			"name": "Momo Nishimiya",
+			"rarity": "common",
+			"traits": {
+				"cursed_energy": 50,
+				"technique": 55,
+				"physical": 38,
+				"speed": 70,
+				"domain": 1,
+				"intellect": 60
+			}
+		},
+		{
+			"id": "kasumi-miwa",
+			"name": "Kasumi Miwa",
+			"rarity": "common",
+			"traits": {
+				"cursed_energy": 42,
+				"technique": 50,
+				"physical": 50,
+				"speed": 66,
+				"domain": 12,
+				"intellect": 50
+			}
+		},
+		{
+			"id": "mechamaru",
+			"name": "Mechamaru",
+			"rarity": "rare",
+			"traits": {
+				"cursed_energy": 80,
+				"technique": 70,
+				"physical": 72,
+				"speed": 60,
+				"domain": 5,
+				"intellect": 76
+			}
+		},
+		{
+			"id": "utahime-iori",
+			"name": "Utahime Iori",
+			"rarity": "uncommon",
+			"traits": {
+				"cursed_energy": 60,
+				"technique": 66,
+				"physical": 45,
+				"speed": 50,
+				"domain": 10,
+				"intellect": 72
+			}
+		},
+		{
+			"id": "yoshinobu-gakuganji",
+			"name": "Yoshinobu Gakuganji",
+			"rarity": "rare",
+			"traits": {
+				"cursed_energy": 78,
+				"technique": 75,
+				"physical": 50,
+				"speed": 45,
+				"domain": 15,
+				"intellect": 80
+			}
+		},
+		{
+			"id": "hajime-kashimo",
+			"name": "Hajime Kashimo",
+			"rarity": "legendary",
+			"traits": {
+				"cursed_energy": 90,
+				"technique": 88,
+				"physical": 88,
+				"speed": 92,
+				"domain": 10,
+				"intellect": 72
+			}
+		},
+		{
+			"id": "hiromi-higuruma",
+			"name": "Hiromi Higuruma",
+			"rarity": "epic",
+			"traits": {
+				"cursed_energy": 80,
+				"technique": 86,
+				"physical": 55,
+				"speed": 72,
+				"domain": 92,
+				"intellect": 88
+			}
+		},
+		{
+			"id": "ryu-ishigori",
+			"name": "Ryu Ishigori",
+			"rarity": "epic",
+			"traits": {
+				"cursed_energy": 96,
+				"technique": 78,
+				"physical": 78,
+				"speed": 65,
+				"domain": 15,
+				"intellect": 62
+			}
+		},
+		{
+			"id": "takako-uro",
+			"name": "Takako Uro",
+			"rarity": "rare",
+			"traits": {
+				"cursed_energy": 80,
+				"technique": 85,
+				"physical": 68,
+				"speed": 78,
+				"domain": 15,
+				"intellect": 74
+			}
+		},
+		{
+			"id": "reggie-star",
+			"name": "Reggie Star",
+			"rarity": "uncommon",
+			"traits": {
+				"cursed_energy": 62,
+				"technique": 72,
+				"physical": 58,
+				"speed": 60,
+				"domain": 5,
+				"intellect": 74
+			}
+		},
+		{
+			"id": "hana-kurusu",
+			"name": "Hana Kurusu (Angel)",
+			"rarity": "rare",
+			"traits": {
+				"cursed_energy": 80,
+				"technique": 88,
+				"physical": 50,
+				"speed": 70,
+				"domain": 10,
+				"intellect": 76
+			}
+		},
+		{
+			"id": "fumihiko-takaba",
+			"name": "Fumihiko Takaba",
+			"rarity": "epic",
+			"traits": {
+				"cursed_energy": 70,
+				"technique": 90,
+				"physical": 55,
+				"speed": 55,
+				"domain": 5,
+				"intellect": 35
+			}
+		},
+		{
+			"id": "charles-bernard",
+			"name": "Charles Bernard",
+			"rarity": "uncommon",
+			"traits": {
+				"cursed_energy": 58,
+				"technique": 70,
+				"physical": 62,
+				"speed": 64,
+				"domain": 5,
+				"intellect": 62
+			}
+		},
+		{
+			"id": "dhruv-lakdawalla",
+			"name": "Dhruv Lakdawalla",
+			"rarity": "uncommon",
+			"traits": {
+				"cursed_energy": 72,
+				"technique": 74,
+				"physical": 55,
+				"speed": 66,
+				"domain": 10,
+				"intellect": 64
+			}
+		},
+		{
+			"id": "yorozu",
+			"name": "Yorozu",
+			"rarity": "epic",
+			"traits": {
+				"cursed_energy": 86,
+				"technique": 88,
+				"physical": 72,
+				"speed": 78,
+				"domain": 85,
+				"intellect": 74
 			}
 		},
 		{
@@ -68,12 +419,142 @@
 			"name": "Ryomen Sukuna",
 			"rarity": "legendary",
 			"traits": {
-				"cursed_energy": 98,
-				"technique": 96,
-				"physical": 90,
-				"speed": 90,
-				"domain": 98,
+				"cursed_energy": 99,
+				"technique": 97,
+				"physical": 92,
+				"speed": 92,
+				"domain": 99,
+				"intellect": 90
+			}
+		},
+		{
+			"id": "kenjaku",
+			"name": "Kenjaku",
+			"rarity": "legendary",
+			"traits": {
+				"cursed_energy": 94,
+				"technique": 92,
+				"physical": 72,
+				"speed": 80,
+				"domain": 90,
+				"intellect": 98
+			}
+		},
+		{
+			"id": "suguru-geto",
+			"name": "Suguru Geto",
+			"rarity": "legendary",
+			"traits": {
+				"cursed_energy": 90,
+				"technique": 88,
+				"physical": 78,
+				"speed": 80,
+				"domain": 30,
 				"intellect": 88
+			}
+		},
+		{
+			"id": "toji-fushiguro",
+			"name": "Toji Fushiguro",
+			"rarity": "legendary",
+			"traits": {
+				"cursed_energy": 0,
+				"technique": 80,
+				"physical": 99,
+				"speed": 98,
+				"domain": 1,
+				"intellect": 85
+			}
+		},
+		{
+			"id": "mahito",
+			"name": "Mahito",
+			"rarity": "epic",
+			"traits": {
+				"cursed_energy": 88,
+				"technique": 92,
+				"physical": 72,
+				"speed": 80,
+				"domain": 88,
+				"intellect": 80
+			}
+		},
+		{
+			"id": "jogo",
+			"name": "Jogo",
+			"rarity": "epic",
+			"traits": {
+				"cursed_energy": 92,
+				"technique": 86,
+				"physical": 68,
+				"speed": 76,
+				"domain": 82,
+				"intellect": 66
+			}
+		},
+		{
+			"id": "hanami",
+			"name": "Hanami",
+			"rarity": "epic",
+			"traits": {
+				"cursed_energy": 85,
+				"technique": 80,
+				"physical": 86,
+				"speed": 70,
+				"domain": 40,
+				"intellect": 68
+			}
+		},
+		{
+			"id": "dagon",
+			"name": "Dagon",
+			"rarity": "epic",
+			"traits": {
+				"cursed_energy": 84,
+				"technique": 78,
+				"physical": 70,
+				"speed": 60,
+				"domain": 86,
+				"intellect": 58
+			}
+		},
+		{
+			"id": "choso",
+			"name": "Choso",
+			"rarity": "epic",
+			"traits": {
+				"cursed_energy": 88,
+				"technique": 85,
+				"physical": 78,
+				"speed": 76,
+				"domain": 10,
+				"intellect": 74
+			}
+		},
+		{
+			"id": "uraume",
+			"name": "Uraume",
+			"rarity": "epic",
+			"traits": {
+				"cursed_energy": 85,
+				"technique": 84,
+				"physical": 65,
+				"speed": 74,
+				"domain": 15,
+				"intellect": 82
+			}
+		},
+		{
+			"id": "naoya-zenin",
+			"name": "Naoya Zen'in",
+			"rarity": "epic",
+			"traits": {
+				"cursed_energy": 70,
+				"technique": 78,
+				"physical": 72,
+				"speed": 94,
+				"domain": 70,
+				"intellect": 62
 			}
 		}
 	]
