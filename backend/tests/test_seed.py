@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from app.db.models import Card, CardTrait
 from scripts.seed import PackIn, seed
 
-type Factory = async_sessionmaker[AsyncSession]
+Factory = async_sessionmaker[AsyncSession]
 
 
 async def count(factory: Factory, model: type[Card] | type[CardTrait]) -> int:
