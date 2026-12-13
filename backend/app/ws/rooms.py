@@ -1,9 +1,9 @@
-"""In-memory rooms: the only stateful object in M2.
+"""Rooms: the Rooms interface and its in-memory implementation.
 
-The manager never touches sockets. join(), act() and timeout() return an Outbox,
-a list of (player, message) pairs, and the caller does the sending. That keeps
-this class testable without a network, and lets M3 swap in a Redis-backed
-implementation with the same interface.
+A Rooms implementation never touches sockets. join(), act() and timeout() return an
+Outbox, a list of (player, message) pairs, and the caller does the sending. That
+keeps it testable without a network and lets RoomManager (in memory, one node) and
+RedisRoomManager (app/store, many nodes) be swapped behind the same interface.
 """
 
 import asyncio
@@ -11,6 +11,7 @@ import secrets
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
+from typing import Protocol
 
 from app.engine.errors import IllegalAction
 from app.engine.rules import actor, apply
@@ -47,15 +48,41 @@ class NotInRoom(Exception):
     pass
 
 
+@dataclass(frozen=True)
+class RoomStatus:
+    """What timers need to know about a started game."""
+
+    version: int
+    deadline: float | None
+    running: bool  # False once the game is over
+
+
+class Rooms(Protocol):
+    """Implemented by RoomManager (in memory) and RedisRoomManager (shared via Redis)."""
+
+    turn_seconds: float
+    clock: Callable[[], float]
+
+    async def join(self, room_id: str, user_id: str) -> tuple[PlayerId, Outbox]: ...
+    async def act(self, room_id: str, user_id: str, msg: ClientMsg) -> Outbox: ...
+    async def timeout(self, room_id: str, expected_version: int) -> Outbox: ...
+    async def status(self, room_id: str) -> RoomStatus | None:
+        """None if the room doesn't exist or its game hasn't started."""
+        ...
+
+    async def release(self, room_id: str) -> None:
+        """Forget a room nobody on this node needs any more."""
+        ...
+
+
 @dataclass
 class Room:
     id: str
     seed: int  # kept for debugging and replays: same seed + same actions = same game
     players: dict[str, PlayerId] = field(default_factory=dict)  # user id -> seat
     state: GameState | None = None  # None until both seats are taken
-    deadline: float | None = (
-        None  # Unix time the current decision expires; None if no game running
-    )
+    # Unix time the current decision expires; None if no game is running
+    deadline: float | None = None
     # default_factory, not `= asyncio.Lock()`: that would share ONE lock across all rooms.
     lock: asyncio.Lock = field(default_factory=asyncio.Lock)
 
@@ -87,7 +114,13 @@ class RoomManager:
     def get(self, room_id: str) -> Room | None:
         return self._rooms.get(room_id)
 
-    def remove(self, room_id: str) -> None:
+    async def status(self, room_id: str) -> RoomStatus | None:
+        room = self._rooms.get(room_id)
+        if room is None or room.state is None:
+            return None
+        return RoomStatus(room.state.version, room.deadline, room.running)
+
+    async def release(self, room_id: str) -> None:
         self._rooms.pop(room_id, None)
 
     async def join(self, room_id: str, user_id: str) -> tuple[PlayerId, Outbox]:
