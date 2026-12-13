@@ -82,11 +82,18 @@ def event_to_dict(event: Event) -> ServerMsg:
     return {"type": _snake(type(event).__name__), **asdict(event)}
 
 
-def state_msg(view: PlayerView, events: list[Event]) -> ServerMsg:
+def state_msg(
+    view: PlayerView, events: list[Event], deadline: float | None = None
+) -> ServerMsg:
+    """`deadline` is a Unix timestamp (seconds) for the current decision, or None.
+
+    It lives beside the view, not inside it: the engine is pure and has no clock.
+    """
     return {
         "type": "state",
         "view": asdict(view),
         "events": [event_to_dict(e) for e in events],
+        "deadline": deadline,
     }
 
 

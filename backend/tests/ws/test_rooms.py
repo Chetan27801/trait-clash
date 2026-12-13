@@ -4,9 +4,10 @@ from typing import Any
 import pytest
 
 from app.engine.types import Phase, PlayerId
-from app.ws.protocol import AttackMsg, CallMsg, ClientMsg, FoldMsg, RaiseMsg
+from app.ws.protocol import AttackMsg, CallMsg
 from app.ws.rooms import NotInRoom, Outbox, RoomFull, RoomManager
 from tests.engine.conftest import make_cards
+from tests.ws.bots import choose
 
 ROOM = "room-1"
 
@@ -132,22 +133,6 @@ async def test_seat_comes_from_the_server_not_the_message(rooms: RoomManager) ->
 
 
 # ---------- a whole game, driven only by what each client sees ----------
-def choose(view: dict[str, Any]) -> ClientMsg:
-    """A bot that only reads its own view, like a real client would."""
-    allowed = view["allowed"]
-    if "attack" in allowed:
-        card = max(view["hand"], key=lambda c: max(c["traits"].values()))
-        trait = max(card["traits"], key=card["traits"].get)
-        return AttackMsg(
-            type="attack", card_id=card["id"], trait=trait, bet=view["bet_range"][0]
-        )
-    if "raise" in allowed and view["round"] % 3 == 0:
-        return RaiseMsg(type="raise")
-    if view["round"] % 5 == 0:
-        return FoldMsg(type="fold")
-    return CallMsg(type="call")
-
-
 async def test_full_game_through_the_room(rooms: RoomManager) -> None:
     await rooms.join(ROOM, "alice")
     _, outbox = await rooms.join(ROOM, "bob")
