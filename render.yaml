@@ -6,6 +6,11 @@ services:
     name: trait-clash-api
     runtime: docker
     plan: free
+    # DECIDE BEFORE THE FIRST DEPLOY: a service can't change region later.
+    # Pick the one closest to your players and create Neon in the matching AWS region:
+    #   singapore (India / SE Asia, Neon ap-southeast-1)   frankfurt (Europe, eu-central-1)
+    #   oregon (US West, us-west-2)   ohio (us-east-2)   virginia (us-east-1)
+    region: oregon
     rootDir: backend
     dockerfilePath: ./Dockerfile
     # Liveness only (no DB call), so Neon's free compute can still scale to zero.

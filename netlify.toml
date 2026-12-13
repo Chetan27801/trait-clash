@@ -23,6 +23,13 @@
   to = "/index.html"
   status = 200
 
+# Card art (frontend/public/cards). File names are stable, so cache for a week, not
+# forever. To replace an image, give it a new name (e.g. satoru-gojo-v2.webp).
+[[headers]]
+  for = "/cards/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
 # Hashed build assets never change: let browsers cache them for a year.
 [[headers]]
   for = "/assets/*"
