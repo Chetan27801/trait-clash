@@ -15,6 +15,7 @@
 			"id": "yuji-itadori-modulo",
 			"name": "Yuji Itadori (Modulo)",
 			"rarity": "legendary",
+			"image_url": "/cards/yuji-itadori-modulo-bc364d53.webp",
 			"traits": {
 				"cursed_energy": 94,
 				"technique": 90,
@@ -28,6 +29,7 @@
 			"id": "yuji-itadori",
 			"name": "Yuji Itadori",
 			"rarity": "epic",
+			"image_url": "/cards/yuji-itadori-4fad254d.webp",
 			"traits": {
 				"cursed_energy": 78,
 				"technique": 62,
@@ -41,6 +43,7 @@
 			"id": "megumi-fushiguro",
 			"name": "Megumi Fushiguro",
 			"rarity": "rare",
+			"image_url": "/cards/megumi-fushiguro-ed2ae606.webp",
 			"traits": {
 				"cursed_energy": 74,
 				"technique": 84,
@@ -54,6 +57,7 @@
 			"id": "nobara-kugisaki",
 			"name": "Nobara Kugisaki",
 			"rarity": "uncommon",
+			"image_url": "/cards/nobara-kugisaki-d0f6aa99.webp",
 			"traits": {
 				"cursed_energy": 60,
 				"technique": 74,
@@ -67,6 +71,7 @@
 			"id": "maki-zenin",
 			"name": "Maki Zen'in",
 			"rarity": "epic",
+			"image_url": "/cards/maki-zenin-81e92200.webp",
 			"traits": {
 				"cursed_energy": 1,
 				"technique": 70,
@@ -80,6 +85,7 @@
 			"id": "toge-inumaki",
 			"name": "Toge Inumaki",
 			"rarity": "uncommon",
+			"image_url": "/cards/toge-inumaki-b2a750ea.webp",
 			"traits": {
 				"cursed_energy": 68,
 				"technique": 80,
@@ -93,6 +99,7 @@
 			"id": "panda",
 			"name": "Panda",
 			"rarity": "rare",
+			"image_url": "/cards/panda-954e1305.webp",
 			"traits": {
 				"cursed_energy": 60,
 				"technique": 55,
@@ -106,6 +113,7 @@
 			"id": "yuta-okkotsu",
 			"name": "Yuta Okkotsu",
 			"rarity": "legendary",
+			"image_url": "/cards/yuta-okkotsu-e67ea9fa.webp",
 			"traits": {
 				"cursed_energy": 97,
 				"technique": 90,
@@ -119,6 +127,7 @@
 			"id": "kinji-hakari",
 			"name": "Kinji Hakari",
 			"rarity": "epic",
+			"image_url": "/cards/kinji-hakari-91fca55c.webp",
 			"traits": {
 				"cursed_energy": 85,
 				"technique": 82,
@@ -132,6 +141,7 @@
 			"id": "kirara-hoshi",
 			"name": "Kirara Hoshi",
 			"rarity": "uncommon",
+			"image_url": "/cards/kirara-hoshi-ae470c65.webp",
 			"traits": {
 				"cursed_energy": 62,
 				"technique": 70,
@@ -145,6 +155,7 @@
 			"id": "kento-nanami",
 			"name": "Kento Nanami",
 			"rarity": "rare",
+			"image_url": "/cards/kento-nanami-8ea6d113.webp",
 			"traits": {
 				"cursed_energy": 75,
 				"technique": 78,
@@ -158,6 +169,7 @@
 			"id": "masamichi-yaga",
 			"name": "Masamichi Yaga",
 			"rarity": "uncommon",
+			"image_url": "/cards/masamichi-yaga-6f803908.webp",
 			"traits": {
 				"cursed_energy": 70,
 				"technique": 72,
@@ -171,6 +183,7 @@
 			"id": "satoru-gojo",
 			"name": "Satoru Gojo",
 			"rarity": "legendary",
+			"image_url": "/cards/satoru-gojo-6839c69a.webp",
 			"traits": {
 				"cursed_energy": 99,
 				"technique": 98,
@@ -184,6 +197,7 @@
 			"id": "aoi-todo",
 			"name": "Aoi Todo",
 			"rarity": "epic",
+			"image_url": "/cards/aoi-todo-ffc0ad9b.webp",
 			"traits": {
 				"cursed_energy": 75,
 				"technique": 80,
@@ -197,6 +211,7 @@
 			"id": "noritoshi-kamo",
 			"name": "Noritoshi Kamo",
 			"rarity": "uncommon",
+			"image_url": "/cards/noritoshi-kamo-4bf4846f.webp",
 			"traits": {
 				"cursed_energy": 66,
 				"technique": 74,
@@ -210,6 +225,7 @@
 			"id": "mai-zenin",
 			"name": "Mai Zen'in",
 			"rarity": "common",
+			"image_url": "/cards/mai-zenin-c9cfac4a.webp",
 			"traits": {
 				"cursed_energy": 40,
 				"technique": 52,
@@ -223,6 +239,7 @@
 			"id": "momo-nishimiya",
 			"name": "Momo Nishimiya",
 			"rarity": "common",
+			"image_url": "/cards/momo-nishimiya-d196771a.webp",
 			"traits": {
 				"cursed_energy": 50,
 				"technique": 55,
@@ -236,6 +253,7 @@
 			"id": "kasumi-miwa",
 			"name": "Kasumi Miwa",
 			"rarity": "common",
+			"image_url": "/cards/kasumi-miwa-9cc978a4.webp",
 			"traits": {
 				"cursed_energy": 42,
 				"technique": 50,
@@ -249,6 +267,7 @@
 			"id": "mechamaru",
 			"name": "Mechamaru",
 			"rarity": "rare",
+			"image_url": "/cards/mechamaru-f7b0d9e8.webp",
 			"traits": {
 				"cursed_energy": 80,
 				"technique": 70,
@@ -262,6 +281,7 @@
 			"id": "utahime-iori",
 			"name": "Utahime Iori",
 			"rarity": "uncommon",
+			"image_url": "/cards/utahime-iori-b42f4386.webp",
 			"traits": {
 				"cursed_energy": 60,
 				"technique": 66,
@@ -275,6 +295,7 @@
 			"id": "yoshinobu-gakuganji",
 			"name": "Yoshinobu Gakuganji",
 			"rarity": "rare",
+			"image_url": "/cards/yoshinobu-gakuganji-225c81ab.webp",
 			"traits": {
 				"cursed_energy": 78,
 				"technique": 75,
@@ -288,6 +309,7 @@
 			"id": "hajime-kashimo",
 			"name": "Hajime Kashimo",
 			"rarity": "legendary",
+			"image_url": "/cards/hajime-kashimo-5af86f8c.webp",
 			"traits": {
 				"cursed_energy": 90,
 				"technique": 88,
@@ -301,6 +323,7 @@
 			"id": "hiromi-higuruma",
 			"name": "Hiromi Higuruma",
 			"rarity": "epic",
+			"image_url": "/cards/hiromi-higuruma-a1af2cfb.webp",
 			"traits": {
 				"cursed_energy": 80,
 				"technique": 86,
@@ -314,6 +337,7 @@
 			"id": "ryu-ishigori",
 			"name": "Ryu Ishigori",
 			"rarity": "epic",
+			"image_url": "/cards/ryu-ishigori-278c4692.webp",
 			"traits": {
 				"cursed_energy": 96,
 				"technique": 78,
@@ -327,6 +351,7 @@
 			"id": "takako-uro",
 			"name": "Takako Uro",
 			"rarity": "rare",
+			"image_url": "/cards/takako-uro-6729aaaa.webp",
 			"traits": {
 				"cursed_energy": 80,
 				"technique": 85,
@@ -340,6 +365,7 @@
 			"id": "reggie-star",
 			"name": "Reggie Star",
 			"rarity": "uncommon",
+			"image_url": "/cards/reggie-star-a42fcd62.webp",
 			"traits": {
 				"cursed_energy": 62,
 				"technique": 72,
@@ -353,6 +379,7 @@
 			"id": "hana-kurusu",
 			"name": "Hana Kurusu (Angel)",
 			"rarity": "rare",
+			"image_url": "/cards/hana-kurusu-46c80332.webp",
 			"traits": {
 				"cursed_energy": 80,
 				"technique": 88,
@@ -366,6 +393,7 @@
 			"id": "fumihiko-takaba",
 			"name": "Fumihiko Takaba",
 			"rarity": "epic",
+			"image_url": "/cards/fumihiko-takaba-36f98f76.webp",
 			"traits": {
 				"cursed_energy": 70,
 				"technique": 90,
@@ -379,6 +407,7 @@
 			"id": "charles-bernard",
 			"name": "Charles Bernard",
 			"rarity": "uncommon",
+			"image_url": "/cards/charles-bernard-fedec7b3.webp",
 			"traits": {
 				"cursed_energy": 58,
 				"technique": 70,
@@ -392,6 +421,7 @@
 			"id": "dhruv-lakdawalla",
 			"name": "Dhruv Lakdawalla",
 			"rarity": "uncommon",
+			"image_url": "/cards/dhruv-lakdawalla-2d7d9326.webp",
 			"traits": {
 				"cursed_energy": 72,
 				"technique": 74,
@@ -405,6 +435,7 @@
 			"id": "yorozu",
 			"name": "Yorozu",
 			"rarity": "epic",
+			"image_url": "/cards/yorozu-34aac34d.webp",
 			"traits": {
 				"cursed_energy": 86,
 				"technique": 88,
@@ -418,6 +449,7 @@
 			"id": "ryomen-sukuna",
 			"name": "Ryomen Sukuna",
 			"rarity": "legendary",
+			"image_url": "/cards/ryomen-sukuna-d0ba21b0.webp",
 			"traits": {
 				"cursed_energy": 99,
 				"technique": 97,
@@ -431,6 +463,7 @@
 			"id": "kenjaku",
 			"name": "Kenjaku",
 			"rarity": "legendary",
+			"image_url": "/cards/kenjaku-65ea7880.webp",
 			"traits": {
 				"cursed_energy": 94,
 				"technique": 92,
@@ -444,6 +477,7 @@
 			"id": "suguru-geto",
 			"name": "Suguru Geto",
 			"rarity": "legendary",
+			"image_url": "/cards/suguru-geto-2e10b79b.webp",
 			"traits": {
 				"cursed_energy": 90,
 				"technique": 88,
@@ -457,6 +491,7 @@
 			"id": "toji-fushiguro",
 			"name": "Toji Fushiguro",
 			"rarity": "legendary",
+			"image_url": "/cards/toji-fushiguro-fa6fbfa2.webp",
 			"traits": {
 				"cursed_energy": 0,
 				"technique": 80,
@@ -470,6 +505,7 @@
 			"id": "mahito",
 			"name": "Mahito",
 			"rarity": "epic",
+			"image_url": "/cards/mahito-195baf9a.webp",
 			"traits": {
 				"cursed_energy": 88,
 				"technique": 92,
@@ -483,6 +519,7 @@
 			"id": "jogo",
 			"name": "Jogo",
 			"rarity": "epic",
+			"image_url": "/cards/jogo-2a0844fc.webp",
 			"traits": {
 				"cursed_energy": 92,
 				"technique": 86,
@@ -496,6 +533,7 @@
 			"id": "hanami",
 			"name": "Hanami",
 			"rarity": "epic",
+			"image_url": "/cards/hanami-7e74a33f.webp",
 			"traits": {
 				"cursed_energy": 85,
 				"technique": 80,
@@ -509,6 +547,7 @@
 			"id": "dagon",
 			"name": "Dagon",
 			"rarity": "epic",
+			"image_url": "/cards/dagon-59823adc.webp",
 			"traits": {
 				"cursed_energy": 84,
 				"technique": 78,
@@ -522,6 +561,7 @@
 			"id": "choso",
 			"name": "Choso",
 			"rarity": "epic",
+			"image_url": "/cards/choso-4c24ef74.webp",
 			"traits": {
 				"cursed_energy": 88,
 				"technique": 85,
@@ -535,6 +575,7 @@
 			"id": "uraume",
 			"name": "Uraume",
 			"rarity": "epic",
+			"image_url": "/cards/uraume-63b991b2.webp",
 			"traits": {
 				"cursed_energy": 85,
 				"technique": 84,
@@ -548,6 +589,7 @@
 			"id": "naoya-zenin",
 			"name": "Naoya Zen'in",
 			"rarity": "epic",
+			"image_url": "/cards/naoya-zenin-b3f1d858.webp",
 			"traits": {
 				"cursed_energy": 70,
 				"technique": 78,
