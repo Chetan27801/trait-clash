@@ -1,0 +1,29 @@
+# Render Blueprint: the backend as one free web service.
+# Render dashboard -> New -> Blueprint -> pick this repo. Secrets marked `sync: false`
+# are asked for once in the dashboard and never stored in git.
+services:
+  - type: web
+    name: trait-clash-api
+    runtime: docker
+    plan: free
+    # DECIDE BEFORE THE FIRST DEPLOY: a service can't change region later.
+    # Pick the one closest to your players and create Neon in the matching AWS region:
+    #   singapore (India / SE Asia, Neon ap-southeast-1)   frankfurt (Europe, eu-central-1)
+    #   oregon (US West, us-west-2)   ohio (us-east-2)   virginia (us-east-1)
+    region: singapore
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    # Liveness only (no DB call), so Neon's free compute can still scale to zero.
+    healthCheckPath: /livez
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false # Neon connection string, pasted as Neon shows it
+      - key: ALLOWED_ORIGINS
+        sync: false # the frontend URL, e.g. https://trait-clash.netlify.app
+      - key: ROOMS_BACKEND
+        value: memory # one free instance: no Redis needed. Set "redis" + REDIS_URL to switch.
+      - key: NODE_ID
+        value: render-1
+      - key: TURN_SECONDS
+        value: "20"

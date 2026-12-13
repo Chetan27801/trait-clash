@@ -18,7 +18,7 @@ interface Props {
 }
 
 export function Table({ room, user, onLeave }: Props) {
-  const { state, send, reconnect } = useGame(room, user);
+  const { state, send, reconnect, waking } = useGame(room, user);
   const catalog = useCatalog();
   const [logOpen, setLogOpen] = useState(false);
   const view = state.status === "playing" ? state.view : null;
@@ -57,7 +57,15 @@ export function Table({ room, user, onLeave }: Props) {
         </div>
       </header>
 
-      {state.status === "connecting" && <Notice title="Connecting…" />}
+      {state.status === "connecting" &&
+        (waking ? (
+          <Notice title="Waking up the server…">
+            Free hosting puts the game server to sleep when nobody plays. It takes up to a
+            minute to start; you'll join automatically.
+          </Notice>
+        ) : (
+          <Notice title="Connecting…" />
+        ))}
       {state.status === "waiting" && (
         <Notice title="Waiting for a rival">
           Share room <strong>{room}</strong> with a friend, or open this page in another tab with a

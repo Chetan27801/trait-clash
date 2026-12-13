@@ -1221,3 +1221,36 @@ button:disabled {
 .ring-seconds {
   font-size: 0.95rem;
 }
+
+/* ---------- server status (free hosting sleeps) ---------- */
+.server-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.server-badge .dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--text-dim);
+}
+.server-badge.ready .dot {
+  background: #1fcf74;
+}
+.server-badge.waking .dot,
+.server-badge.checking .dot {
+  background: var(--yellow);
+  animation: pulse-dot 1s ease-in-out infinite;
+}
+.server-badge.down .dot {
+  background: var(--pink);
+}
+@keyframes pulse-dot {
+  50% {
+    transform: scale(1.35);
+  }
+}

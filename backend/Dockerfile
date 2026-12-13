@@ -19,5 +19,7 @@ COPY --from=build --chown=app:app /app /app
 ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1
 USER app
 EXPOSE 8000
-# --proxy-headers: trust X-Forwarded-* from nginx in front of us.
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*"]
+# PORT: Render, Cloud Run and similar platforms tell the app which port to listen on.
+# --proxy-headers: trust X-Forwarded-* from the proxy in front of us (nginx, Render).
+# `exec` makes uvicorn PID 1, so it receives SIGTERM directly and shuts down cleanly.
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips '*'"]

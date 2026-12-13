@@ -34,6 +34,7 @@ ID_PATTERN = r"^[A-Za-z0-9_-]{1,64}$"
 CLOSE_ROOM_FULL = 4001
 CLOSE_REPLACED = 4002
 CLOSE_EXPIRED = 4003
+CLOSE_POLICY = 1008  # standard "policy violation"
 
 
 @router.websocket("/ws/{room_id}")
@@ -47,6 +48,14 @@ async def play(
     hub: ConnectionHub = ws.app.state.hub
     fanout: Fanout = ws.app.state.fanout
     timers: TurnTimers = ws.app.state.timers
+
+    # Browsers always send Origin on a WebSocket handshake, and CORS doesn't apply to
+    # WebSockets, so check it here: only our own frontend may open game sockets.
+    # Closing before accept() rejects the handshake (the browser sees a 403).
+    allowed: list[str] = ws.app.state.allowed_origins
+    if allowed and ws.headers.get("origin", "").rstrip("/") not in allowed:
+        await ws.close(code=CLOSE_POLICY)
+        return
 
     await ws.accept()
     # Subscribe BEFORE joining: with several nodes, the opponent's next move may be

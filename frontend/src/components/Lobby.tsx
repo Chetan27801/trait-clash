@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from "react";
 
+import { useServerStatus, type ServerStatus } from "../useServerStatus";
+
 const ID = /^[A-Za-z0-9_-]{1,64}$/;
 
 function randomRoom(): string {
@@ -23,6 +25,7 @@ export function Lobby({ onJoin }: { onJoin: (s: { room: string; user: string }) 
   const [room, setRoom] = useState(randomRoom);
   const [user, setUser] = useState("");
   const valid = ID.test(room) && ID.test(user);
+  const server = useServerStatus(); // also wakes a sleeping server while you type
   // Only complain about something the player actually typed.
   const badInput = [room, user].some((v) => v !== "" && !ID.test(v));
 
@@ -39,6 +42,7 @@ export function Lobby({ onJoin }: { onJoin: (s: { room: string; user: string }) 
           Trait <span>Clash!</span>
         </h1>
         <p className="lobby-tag">Pick a card · pick a trait · wager your energy</p>
+        <ServerBadge status={server} />
         <label>
           <span>Your name</span>
           <input value={user} onChange={(e) => setUser(e.target.value)} placeholder="e.g. yuji" autoFocus />
@@ -57,5 +61,21 @@ export function Lobby({ onJoin }: { onJoin: (s: { room: string; user: string }) 
         </p>
       </form>
     </div>
+  );
+}
+
+const SERVER_TEXT: Record<ServerStatus, string> = {
+  checking: "Checking the game server…",
+  ready: "Server ready",
+  waking: "Waking up the server (free hosting, up to a minute)…",
+  down: "The game server isn't answering. Try again later.",
+};
+
+function ServerBadge({ status }: { status: ServerStatus }) {
+  return (
+    <p className={`server-badge ${status}`} role="status">
+      <span className="dot" aria-hidden="true" />
+      {SERVER_TEXT[status]}
+    </p>
   );
 }
