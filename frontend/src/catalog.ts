@@ -3,6 +3,8 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
+import { httpUrl } from "./backend";
+
 export type Rarity = "common" | "uncommon" | "rare" | "epic" | "legendary";
 
 export interface CatalogEntry {
@@ -17,7 +19,7 @@ export type Catalog = Record<string, CatalogEntry>;
 let request: Promise<Catalog> | null = null;
 
 function fetchCatalog(): Promise<Catalog> {
-  request ??= fetch("/api/cards")
+  request ??= fetch(httpUrl("/api/cards"))
     .then((r) => (r.ok ? (r.json() as Promise<CatalogEntry[]>) : []))
     .then((list) => Object.fromEntries(list.map((c) => [c.id, c])))
     .catch(() => ({})); // no catalog = generated art for every card, game still works
