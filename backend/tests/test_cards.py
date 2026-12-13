@@ -46,3 +46,13 @@ async def test_load_catalog_has_display_fields(
     for card in pack.cards:
         assert by_id[card.id].rarity == card.rarity
         assert by_id[card.id].image_url == card.image_url
+
+
+async def test_traits_come_back_in_pack_order(
+    pack: PackIn, session_factory: async_sessionmaker[AsyncSession]
+) -> None:
+    await seed(pack, session_factory)
+    async with session_factory() as s:
+        cards = await load_cards(s, pack.id)
+    expected = [t.key for t in pack.traits]  # sort_order = position in the JSON
+    assert all(list(c.traits) == expected for c in cards)

@@ -1,3 +1,24 @@
+# Dev:      docker compose up -d                           -> Postgres + Redis only
+# Cluster:  docker compose --profile cluster up -d --build  -> + migrate, app1, app2, nginx
+#           then open http://localhost:8080
+
+x-backend: &backend
+  build: ./backend
+  image: trait-clash-backend:local
+  environment: &backend-env
+    DATABASE_URL: postgresql+asyncpg://trait:trait@postgres:5432/traitclash
+    REDIS_URL: redis://redis:6379/0
+    ROOMS_BACKEND: redis
+  profiles: [cluster]
+  # "Ready" = /health answers 200 (Postgres and Redis reachable). nginx waits for
+  # this, so it never routes to a node that is still starting.
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+    interval: 3s
+    timeout: 3s
+    retries: 10
+    start_period: 2s
+
 services:
   postgres:
     image: postgres:16
@@ -24,6 +45,47 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+
+  # One-shot job: schema + card pack, before any app node starts.
+  migrate:
+    <<: *backend
+    command: ["sh", "-c", "alembic upgrade head && python -m scripts.seed seed/jjk_v1.json"]
+    healthcheck:
+      disable: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  app1:
+    <<: *backend
+    environment:
+      <<: *backend-env
+      NODE_ID: app1
+    depends_on: &app-deps
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  app2:
+    <<: *backend
+    environment:
+      <<: *backend-env
+      NODE_ID: app2
+    depends_on: *app-deps
+
+  nginx:
+    build:
+      context: .
+      dockerfile: deploy/nginx/Dockerfile
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      app1:
+        condition: service_healthy
+      app2:
+        condition: service_healthy
+    profiles: [cluster]
 
 volumes:
   postgres_data:

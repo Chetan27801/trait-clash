@@ -1,0 +1,6 @@
+# Context for deploy/nginx/Dockerfile (repo root). Keep it small.
+.git
+handoff.md
+**/node_modules
+**/dist
+backend

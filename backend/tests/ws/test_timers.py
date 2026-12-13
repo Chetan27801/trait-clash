@@ -129,7 +129,7 @@ async def test_timer_fires_after_the_deadline() -> None:
     rooms = make_rooms(turn_seconds=0.05)
     timers = TurnTimers(rooms, ConnectionHub())
     room = await start(rooms)
-    timers.sync(ROOM)
+    await timers.sync(ROOM)
 
     await asyncio.sleep(0.02)
     assert room.state is not None and room.state.version == 0  # not yet
@@ -141,11 +141,11 @@ async def test_a_move_beats_the_old_timer() -> None:
     rooms = make_rooms(turn_seconds=0.1)
     timers = TurnTimers(rooms, ConnectionHub())
     room = await start(rooms)
-    timers.sync(ROOM)
+    await timers.sync(ROOM)
 
     await asyncio.sleep(0.06)
     await rooms.act(ROOM, "alice", attack_for(room))  # version 1, new 0.1 s clock
-    timers.sync(ROOM)
+    await timers.sync(ROOM)
     await asyncio.sleep(0.07)  # past the OLD deadline, before the new one
     assert room.state is not None and room.state.version == 1
     timers.cancel_all()
@@ -155,9 +155,9 @@ async def test_sync_keeps_the_timer_for_an_unchanged_version() -> None:
     rooms = make_rooms(turn_seconds=10)
     timers = TurnTimers(rooms, ConnectionHub())
     await start(rooms)
-    timers.sync(ROOM)
+    await timers.sync(ROOM)
     first = timers.active(ROOM)
-    timers.sync(ROOM)  # e.g. a rejoin
+    await timers.sync(ROOM)  # e.g. a rejoin
     assert timers.active(ROOM) is first and first is not None and not first.cancelled()
     timers.cancel_all()
 
@@ -167,7 +167,7 @@ async def test_abandoned_game_times_out_to_the_end_and_is_removed() -> None:
     rooms = make_rooms(turn_seconds=0.002)
     timers = TurnTimers(rooms, ConnectionHub())  # nobody connected
     room = await start(rooms)
-    timers.sync(ROOM)
+    await timers.sync(ROOM)
 
     await wait_for(lambda: rooms.get(ROOM) is None)
     assert room.state is not None and room.state.phase is Phase.GAME_OVER
@@ -178,7 +178,7 @@ async def test_unstarted_room_with_nobody_connected_is_removed() -> None:
     rooms = make_rooms()
     timers = TurnTimers(rooms, ConnectionHub())
     await rooms.join(ROOM, "alice")
-    timers.sync(ROOM)  # e.g. alice disconnected before anyone joined
+    await timers.sync(ROOM)  # e.g. alice disconnected before anyone joined
     assert rooms.get(ROOM) is None
 
 
@@ -188,7 +188,7 @@ async def test_cancel_all_stops_every_timer() -> None:
     for rid in ("a", "b"):
         await rooms.join(rid, "x")
         await rooms.join(rid, "y")
-        timers.sync(rid)
+        await timers.sync(rid)
     tasks = [timers.active("a"), timers.active("b")]
     timers.cancel_all()
     await asyncio.sleep(0)
@@ -201,6 +201,6 @@ async def test_overdue_deadline_fires_immediately(delay: float) -> None:
     rooms = make_rooms(turn_seconds=delay, clock=clock)
     timers = TurnTimers(rooms, ConnectionHub())
     room = await start(rooms)
-    timers.sync(ROOM)
+    await timers.sync(ROOM)
     await wait_for(lambda: room.state is not None and room.state.version >= 1)
     timers.cancel_all()

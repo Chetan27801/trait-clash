@@ -27,8 +27,15 @@ async def load_cards(session: AsyncSession, franchise_id: str) -> list[Card]:
             models.CardTrait.value,
         )
         .join(models.CardTrait, models.CardTrait.card_id == models.Card.id)
+        .join(
+            models.TraitDef,
+            (models.TraitDef.franchise_id == models.CardTrait.franchise_id)
+            & (models.TraitDef.key == models.CardTrait.trait_key),
+        )
         .where(models.Card.franchise_id == franchise_id)
-        .order_by(models.Card.id, models.CardTrait.trait_key)
+        # Traits in the pack's display order (trait_defs.sort_order), not alphabetical:
+        # dicts keep insertion order, and the UI shows traits in that order.
+        .order_by(models.Card.id, models.TraitDef.sort_order)
     )
     names: dict[str, str] = {}
     traits: dict[str, dict[str, int]] = defaultdict(dict)
