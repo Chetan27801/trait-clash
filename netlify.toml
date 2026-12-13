@@ -23,12 +23,13 @@
   to = "/index.html"
   status = 200
 
-# Card art (frontend/public/cards). File names are stable, so cache for a week, not
-# forever. To replace an image, give it a new name (e.g. satoru-gojo-v2.webp).
+# Card art (frontend/public/cards). scripts/add_images.py puts a content hash in every
+# file name (satoru-gojo-3fa9c1d2.webp): a changed image gets a new URL, so each URL
+# never changes and can be cached for a year, like the build assets.
 [[headers]]
   for = "/cards/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=31536000, immutable"
 
 # Hashed build assets never change: let browsers cache them for a year.
 [[headers]]

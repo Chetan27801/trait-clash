@@ -128,25 +128,51 @@ directly; check Render's logs. **WebSocket fails right away while `/livez` works
 
 ## Phase 7: Card images (whenever you have them)
 
-Images live in `frontend/public/cards/` and are served by Netlify's CDN (cached for
-a week, see `netlify.toml`). The backend stores only the URL.
+Image files live in `frontend/public/cards/` and are served by Netlify's CDN. Neon
+stores only each card's `image_url`; the browser loads the file from Netlify.
 
-1. Prepare images you have the rights to (your own, commissioned, or original
-   AI-generated; **no official artwork or screenshots**).
-2. Format: **WebP, portrait 3:4, e.g. 400×560, ≤ ~50 KB**. Faces in the upper third:
-   the card crops toward the top.
-3. Name each file by card id: `frontend/public/cards/satoru-gojo.webp`.
-4. In `backend/seed/jjk_v1.json` add `"image_url": "/cards/satoru-gojo.webp"` to that
-   card.
-5. Commit and push to `main` (Netlify rebuilds because `frontend/` changed).
-6. Re-run the seed against Neon (Phase 2.3) so the database has the URLs, then
-   restart the Render service (**Manual Deploy → Restart service**), because the
-   catalog is loaded at startup.
-7. Replacing an image later: give it a **new file name** (`satoru-gojo-v2.webp`) and
-   update the JSON; browsers cache the old one for a week.
+1. Collect images you have the rights to (your own, commissioned, or original
+   AI-generated; **no official artwork or screenshots**) in any folder, **one file
+   per card, named by card id**: `satoru-gojo.png`, `ryomen-sukuna.jpg`, …
+   (PNG/JPG/WebP; case, spaces and underscores don't matter). Card ids are in
+   `backend/seed/jjk_v1.json`. Faces in the upper part: the crop keeps the top.
+2. Convert and wire them in:
 
-Batch image changes: each Netlify production deploy costs 15 of the 300 free monthly
-credits. All 42 cards at ~50 KB are ~2 MB, so bandwidth is not a concern.
+   ```bash
+   cd backend
+   uv run python -m scripts.add_images ~/Downloads/jjk-art --dry-run   # preview
+   uv run python -m scripts.add_images ~/Downloads/jjk-art
+   ```
+
+   For each image: crop to 3:4, resize to 400×560, save as WebP (≤ ~60 KB) to
+   `frontend/public/cards/<id>-<hash>.webp`, delete that card's previous file, and
+   set `image_url` in `jjk_v1.json`. Misspelled names are listed as SKIPPED.
+   Re-running with the same images changes nothing.
+3. Write the URLs to Neon **before** pushing:
+
+   ```bash
+   export DATABASE_URL='postgresql://...neon.tech/neondb?sslmode=require&channel_binding=require'
+   uv run python -m scripts.seed seed/jjk_v1.json
+   unset DATABASE_URL
+   ```
+
+4. Commit and push:
+
+   ```bash
+   git add frontend/public/cards backend/seed/jjk_v1.json
+   git commit -m "Card art: <which cards>"
+   git push
+   ```
+
+   Netlify publishes the images; Render redeploys and its restart reloads the
+   catalog from Neon (that's why step 3 comes first).
+5. Check: open `https://trait-clash.netlify.app/cards/<file>.webp`, and
+   `https://<render-url>/api/cards` lists the new `image_url`. In a game the card
+   shows the art (hard-refresh: the catalog is cached for 5 minutes).
+
+Replacing art later: put the new file in the folder with the same card-id name and
+run step 2 again. The content hash changes, so the URL changes and nobody sees the
+old cached image. Batch changes: each Netlify deploy costs 15 of 300 monthly credits.
 
 ## Day-to-day after launch
 
