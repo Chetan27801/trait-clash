@@ -192,28 +192,33 @@ def test_state_messages_carry_a_deadline(client: TestClient) -> None:
 
 def test_idle_player_is_timed_out_and_both_are_told() -> None:
     tc, _ = make_client(turn_seconds=0.1)
-    with tc as client, client.websocket_connect(url("alice")) as a:
-        with client.websocket_connect(url("bob")) as b:
-            start_game(a, b)
-            # Nobody moves. The server times out alice's attack (R7).
-            msg_a, msg_b = a.receive_json(), b.receive_json()
-            assert msg_a["events"] == msg_b["events"]
-            assert msg_a["events"][0] == {"type": "folded", "player": 0, "ce_lost": 2}
-            assert msg_b["view"]["allowed"] == ["attack"]  # bob attacks next
+    with (
+        tc as client,
+        client.websocket_connect(url("alice")) as a,
+        client.websocket_connect(url("bob")) as b,
+    ):
+        start_game(a, b)
+        # Nobody moves. The server times out alice's attack (R7).
+        msg_a, msg_b = a.receive_json(), b.receive_json()
+        assert msg_a["events"] == msg_b["events"]
+        assert msg_a["events"][0] == {"type": "folded", "player": 0, "ce_lost": 2}
+        assert msg_b["view"]["allowed"] == ["attack"]  # bob attacks next
 
 
 def test_finished_room_is_removed_when_everyone_leaves() -> None:
     tc, rooms = make_client(turn_seconds=0.002)
     with tc as client:
-        with client.websocket_connect(url("alice")) as a:
-            with client.websocket_connect(url("bob")) as b:
-                start_game(a, b)
-                while True:  # let the timers play the whole game out
-                    msg = a.receive_json()
-                    if msg["view"]["phase"] == Phase.GAME_OVER:
-                        break
-                room = rooms.get("r1")
-                assert room is not None  # still here while players are connected
+        with (
+            client.websocket_connect(url("alice")) as a,
+            client.websocket_connect(url("bob")) as b,
+        ):
+            start_game(a, b)
+            while True:  # let the timers play the whole game out
+                msg = a.receive_json()
+                if msg["view"]["phase"] == Phase.GAME_OVER:
+                    break
+            room = rooms.get("r1")
+            assert room is not None  # still here while players are connected
         assert rooms.get("r1") is None  # both left after game over -> cleaned up
 
 

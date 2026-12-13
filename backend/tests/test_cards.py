@@ -1,6 +1,6 @@
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from app.db.cards import load_cards
+from app.db.cards import load_cards, load_catalog
 from app.engine.setup import new_game
 from scripts.seed import PackIn, seed
 
@@ -33,3 +33,16 @@ async def test_unknown_franchise_loads_nothing(
 ) -> None:
     async with session_factory() as s:
         assert await load_cards(s, "no-such-franchise") == []
+
+
+async def test_load_catalog_has_display_fields(
+    pack: PackIn, session_factory: async_sessionmaker[AsyncSession]
+) -> None:
+    await seed(pack, session_factory)
+    async with session_factory() as s:
+        catalog = await load_catalog(s, pack.id)
+    by_id = {c.id: c for c in catalog}
+    assert len(by_id) == len(pack.cards)
+    for card in pack.cards:
+        assert by_id[card.id].rarity == card.rarity
+        assert by_id[card.id].image_url == card.image_url
